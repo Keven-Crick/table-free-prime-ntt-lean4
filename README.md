@@ -1,10 +1,11 @@
 # Table-Free Exact 256-Point Prime-Field and Circle-Group NTT Inverses in Pure Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25428349.svg)](https://doi.org/10.5281/zenodo.25428349)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(Init%20only)-1B3B6F.svg)](lean-toolchain)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.0.0` (December 19, 2026)  
+**Version:** `1.0.0` (December 19, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25428349`](https://doi.org/10.5281/zenodo.25428349) (Concept DOI: [`10.5281/zenodo.25428348`](https://doi.org/10.5281/zenodo.25428348))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Companion Release:** Extends the unmodified pure-`Init` pure-`Init` prime-field radix-16 base (companion to [`exact-dense-ff-fp4-transforms`](https://doi.org/10.5281/zenodo.25416095)).  
 **Scope & Priority:** Certifies exact mathematical orthogonality and round-trip inversion for the stated `256`-point BabyBear NTT and `256`-point Mersenne-31 circle-group DFT without evaluating a dense $256 \times 256$ kernel table. No hardware throughput claim and no lowered balanced-E2M1 pipeline claim at `256` points. **Priority is unassessed** (dated December 19, 2026 comparison).
