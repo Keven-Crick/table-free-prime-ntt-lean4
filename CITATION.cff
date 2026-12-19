@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 library or paper, please cite it as below."
+type: software
+title: "Table-Free Exact 256-Point Prime-Field and Circle-Group NTT Inverses in Pure Lean 4"
+version: 1.0.0
+date-released: 2026-12-19
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/table-free-prime-ntt-lean4"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - number-theoretic transform
+  - BabyBear prime field
+  - Mersenne-31 circle group
+  - Lean 4
+  - formal verification

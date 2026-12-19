@@ -1,0 +1,22 @@
+{
+  "title": "Table-Free Exact 256-Point Prime-Field and Circle-Group NTT Inverses in Pure Lean 4",
+  "description": "Version 1.0.0. Pure-core Lean 4.37.0 (Init only, zero Mathlib, zero sorry, zero native_decide) table-free exact 256-point orthogonality and round-trip inversion theorems for both the BabyBear prime-field NTT (p = 2^31 - 2^27 + 1; 37 public theorems, structural pow256_add) and the Mersenne-31 circle-group DFT over F_p[i] (p = 2^31 - 1; 81 public theorems, structural radix-16 geo256 factorization), built on the unmodified pure-Init prime-field radix-16 base. Independently verified across x86_64 and aarch64 with fresh leanchecker replay and mutation suites. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "number-theoretic transform",
+    "BabyBear",
+    "Mersenne-31",
+    "circle STARK",
+    "Lean 4"
+  ]
+}

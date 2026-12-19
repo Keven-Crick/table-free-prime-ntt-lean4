@@ -1,0 +1,42 @@
+name = "TableFreePrimeNTT"
+defaultTargets = [
+  "ZKFieldOMMA",
+  "ZKFieldOMMABB256Inv",
+  "ZKFieldOMMAM31C256"
+]
+
+[[lean_lib]]
+name = "ZKFieldOMMA"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256InvDefs"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256InvPowAdd"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256InvGeo"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256InvDelta"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256Inv"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256CPow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Defs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Pow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Geo"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Delta"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256"

@@ -1,0 +1,145 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Table-Free Exact 256-Point Prime-Field and Circle-Group NTT Inverses in Pure Lean 4},
+  pdfauthor={Keven Crick},
+  pdfsubject={BabyBear, Mersenne-31, Circle Group DFT, Number-Theoretic Transform, Pure-Init Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Table-Free Exact 256-Point Prime-Field and Circle-Group NTT Inverses in Lean 4}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Dual-ISA Lean]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Table-Free Exact 256-Point Prime-Field and Circle-Group\\[4pt]
+  NTT Inverses in Pure Lean 4}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 19, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+Modern zero-knowledge proof systems rely on exact number-theoretic transforms (NTTs)~\cite{CooleyTukey1965} over small $31$-bit prime fields such as BabyBear ($p = 2^{31} - 2^{27} + 1$) and circle groups over Mersenne-31 extensions $\F_p[i]$ ($p = 2^{31} - 1$)~\cite{Habock2024circle}. Formalizing $256$-point orthogonality and round-trip identities by brute-force $256 \times 256$ table evaluation produces $65{,}536$-case kernel terms that exhaust time and memory budgets. Building directly on the unmodified pure-\texttt{Init} \texttt{ZKFieldOMMA} radix-$16$ base (companion to~\cite{Crick2026exactdense}), this package certifies two exact $256$-point round-trip theorems in dependency-free \texttt{Lean~4.37.0}~\cite{MouraUllrich2021} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) \textbf{without evaluating a dense $256 \times 256$ table}: (1)~\texttt{ZKFieldOMMABB256Inv} proves exact orthogonality and round-trip inversion for the $256$-point BabyBear NTT via a structural exponent-addition theorem \nolinkurl{pow256_add} ($37$ standard-axiom public theorems, identical cross-ISA \texttt{pp.all} \texttt{1a779aad\ldots}, $7/7$ dual-ISA verification checks passing); and (2)~\texttt{ZKFieldOMMAM31C256} proves exact orthogonality and round-trip inversion for the $256$-point circle DFT over $\F_{2^{31}-1}[i]$ using structural radix-$16$ factorization onto the base $16$-point circle root ($81$ standard-axiom public theorems, identical cross-ISA \texttt{pp.all} \texttt{c0a9d4a0\ldots}, $6/6$ dual-ISA verification checks passing). \textbf{Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification Status and Scope Boundaries}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Verification Status \LeanTag:} Both companions were verified independently on \texttt{x86\_64} and \texttt{aarch64} with official \texttt{Lean~4.37.0} against the unmodified \texttt{ZKFieldOMMA} base: clean builds, fresh kernel replay (\texttt{leanchecker -{}-fresh}) on both ISAs (BabyBear \texttt{Main}: $139.31\text{ s}$ \texttt{x86} / $69.72\text{ s}$ \texttt{arm}; M31 circle \texttt{Main}: $77.14\text{ s}$ \texttt{x86} / $43.46\text{ s}$ \texttt{arm}), strictly standard axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, byte-identical cross-ISA \texttt{pp.all} digests, non-vacuity probes, and $100\%$ expected mutation outcomes ($5/5$ false mutants killed + $2/2$ true controls for BabyBear; $6/6$ false mutants killed + $2/2$ true controls for M31 circle).
+  \item \textbf{Scope Boundaries:} These theorems certify exact mathematical orthogonality and round-trip inversion of the stated $256$-point forward/inverse transforms without a dense $256 \times 256$ table. No hardware throughput, SIMD/GPU implementation, or lowered balanced-E2M1 pipeline claim at $256$ points is made. Dated December~19, 2026 comparison; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+\section{Table-Free 256-Point BabyBear NTT Inverse}
+\label{sec:bb256}
+
+\begin{theorem}[BabyBear $256$-Point Orthogonality and Round Trip \LeanTag{}]
+\label{thm:bb256}
+Over BabyBear $\Z / p_{\mathrm{BB}} \Z$ ($p_{\mathrm{BB}} = 2^{31} - 2^{27} + 1 = 2{,}013{,}265{,}921$), with primitive $256$-th root $\omega_{256}$ and $256^{-1} \bmod p_{\mathrm{BB}}$ defined in \texttt{ZKFieldOMMABB256InvDefs}, the five-module companion (\texttt{Defs}, \texttt{PowAdd}, \texttt{Geo}, \texttt{Delta}, \texttt{Main}; $37$ public standard-axiom theorems, \texttt{pp.all} \texttt{1a779aad\ldots}) proves:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Structural Power Addition (\nolinkurl{pow256_add}, \texttt{8cc15c76\ldots}):} $\omega_{256}^{(a + b) \bmod 256} \equiv \omega_{256}^a \cdot \omega_{256}^b \pmod{p_{\mathrm{BB}}}$ for all $a, b < 256$, proved structurally via binary-power specification (\nolinkurl{fastPowAux_spec}, \nolinkurl{npow_mod_order}) without a $65{,}536$-case kernel \texttt{decide}, cutting \texttt{Main} fresh-check wall time by $51\%$ and peak RSS by $47\%$.
+  \item \textbf{Exact Orthogonality and Round Trip (\nolinkurl{bb256_orthogonality}, \nolinkurl{bb256_roundtrip}):} For every canonical input vector $x : \mathrm{Fin}\,256 \to \Z$ reduced modulo $p_{\mathrm{BB}}$, applying the stated forward transform $\omega_{256}^{rc}$ followed by $256^{-1}\omega_{256}^{-rc}$ recovers $x$ identically.
+\end{enumerate}
+\end{theorem}
+
+\section{Table-Free 256-Point Mersenne-31 Circle-Group DFT Inverse}
+\label{sec:m31c256}
+
+\begin{theorem}[Mersenne-31 Circle-Group $256$-Point Orthogonality and Round Trip \LeanTag{}]
+\label{thm:m31c256}
+Over $\F_{p_{\mathrm{M31}}}[i]$ ($p_{\mathrm{M31}} = 2^{31} - 1 = 2{,}147{,}483{,}647$) with order-$256$ circle-group element $\zeta_{256} = (61{,}740{,}007,\; 812{,}986{,}380)$ satisfying $\zeta_{256}^{16} = \zeta_{16}$ (the base $16$-point circle root in \texttt{ZKFieldOMMA}) and $256^{-1} = 8{,}388{,}608$, the six-module companion (\texttt{CPow}, \texttt{Defs}, \texttt{Pow}, \texttt{Geo}, \texttt{Delta}, \texttt{Main}; $81$ public standard-axiom theorems, \texttt{pp.all} \texttt{c0a9d4a0\ldots}) proves:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Structural Radix-16 Geometric Sum (\nolinkurl{geo256}, \texttt{0dc9fe80\ldots}):} Factors the $256$-term geometric sum structurally onto the $16$-point base check \texttt{geo16}, requiring zero $256 \times 256$ kernel table evaluation (reducing \texttt{Geo} compile time and RSS by $> 5\times$ relative to direct $256$-term checking).
+  \item \textbf{Exact Orthogonality and Round Trip (\nolinkurl{m31c256_orthogonality}, \nolinkurl{m31c256_roundtrip}):} For every canonical complex input $x : \mathrm{Fin}\,256 \to \Z \times \Z$ reduced modulo $p_{\mathrm{M31}}$, applying the stated forward circle DFT $\zeta_{256}^{rc}$ followed by $256^{-1}\zeta_{256}^{-rc}$ recovers $x$ identically.
+\end{enumerate}
+\end{theorem}
+
+\section{Claim-to-Artifact Traceability}
+\label{sec:trace}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of dual-ISA verified modules and frozen \texttt{pp.all} digests across \texttt{x86\_64} and \texttt{aarch64} (official \texttt{Lean~4.37.0}, \texttt{Init} only).}
+\label{tab:trace}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}llrrl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Companion} & \textbf{Field / Group} & \textbf{Thms} & \textbf{Fresh (\texttt{x86}/\texttt{arm})} & \textbf{\texttt{pp.all} SHA} & \textbf{Headline Declarations} \\
+\midrule
+\texttt{ZKFieldOMMABB256Inv} & BabyBear $\Z/p_{\mathrm{BB}}\Z$ & $37$ & $139.3\text{s} / 69.7\text{s}$ & \texttt{1a779aad\ldots} & \nolinkurl{pow256_add}, \nolinkurl{geo256}, \nolinkurl{bb256_orthogonality}, \nolinkurl{bb256_roundtrip} \\
+\rowcolor{RowShade}
+\texttt{ZKFieldOMMAM31C256} & $\F_{2^{31}-1}[i]$ circle & $81$ & $77.1\text{s} / 43.5\text{s}$ & \texttt{c0a9d4a0\ldots} & \nolinkurl{cPow_add}, \nolinkurl{geo256}, \nolinkurl{m31c256_orthogonality}, \nolinkurl{m31c256_roundtrip} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
